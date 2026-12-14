@@ -34,23 +34,29 @@ did not see.
 Once the author has built, you may run the resulting exe from a shell:
 
 ```bash
-tests/Win64/Release/HL7BridgeTests.exe     # DUnitX console runner
+tests/Win64/Debug/HL7BridgeTests.exe       # DUnitX console runner (path unverified until first build)
 dotnet build api/Hl7Bridge.Api
 dotnet run --project api/Hl7Bridge.Api
 ```
 
 - Keep the API on `net8.0` even if a newer SDK is installed.
-- **Test project platform is probably Win64.** On this install the precompiled
-  DUnitX units exist for Win64 (Release is complete, Debug has one file) and
-  none for Win32. FireDAC SQLite exists for both. The app can stay Win32. Check
-  the real output folder after the first test build and fix the path above.
-- That means the test project may build as Release. Set
-  `ReportMemoryLeaksOnShutdown := True` there without an `{$IFDEF DEBUG}`
-  guard, and keep the guard in the app.
+- **The test project is Win64.** On this install the precompiled DUnitX units
+  exist for Win64 only (Release is complete, Debug has one file) and none for
+  Win32. FireDAC SQLite exists for both. The app stays Win32. The test project
+  defaults to the Debug configuration, which should still find the release
+  DUnitX units unless "use debug DCUs" is switched on. Unverified until the
+  first build. If it fails, try the Release configuration and fix the path above.
+- `ReportMemoryLeaksOnShutdown := True` is unguarded in the test `.dpr` and
+  under `{$IFDEF DEBUG}` in the app `.dpr`.
 - DUnitX filters for single fixtures: run the test exe with `--help` and check
   the options on first use. They are not verified yet.
 - Warnings and hints in new code count as failures.
-- `.dproj` and `.dpr` come from the IDE. If missing, say so. Do not hand-write.
+- `.dproj` and `.dpr` normally come from the IDE. The first versions here were
+  generated from the `SDIAPP.dproj` template and the standard DUnitX runner by
+  hand, at the author's request, and have not been opened in the IDE. If the IDE
+  rejects or rewrites them, trust the IDE's version. Do not hand-edit them
+  further. Add units through the IDE, or tell the author which `DCCReference`
+  lines to add.
 - Install: RAD Studio 37.0, `C:\Program Files (x86)\Embarcadero\Studio\37.0`.
 
 ## Definition of done

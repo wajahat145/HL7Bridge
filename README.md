@@ -305,7 +305,7 @@ step for the Delphi projects. After building, the test runner is a console exe:
 ```bash
 # Delphi test runner, after building the test project in the IDE
 # (DUnitX is precompiled for Win64 on this install, so the path may differ)
-tests/Win64/Release/HL7BridgeTests.exe
+tests/Win64/Debug/HL7BridgeTests.exe
 
 # .NET API
 dotnet build api/Hl7Bridge.Api
@@ -352,7 +352,7 @@ SQLite through FireDAC. The planned schema is small on purpose.
 | Day | Work | Status |
 | --- | ---- | ------ |
 | 0   | Repo, README, AGENTS, licence and credit | done |
-| 1   | Install Delphi, hello VCL form, cheat sheet | todo |
+| 1   | Install Delphi, hello VCL form, cheat sheet | installed; project files generated, not yet opened in the IDE |
 | 2   | Port model classes, parse an ADT^A01 | todo |
 | 3   | Path access, set, serialize, escapes, 20 tests (milestone 1) | todo |
 | 4   | VCL form, tree view, FireDAC SQLite log | todo |
