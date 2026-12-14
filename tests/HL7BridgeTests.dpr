@@ -7,8 +7,7 @@ uses
   System.SysUtils,
   DUnitX.Loggers.Console,
   DUnitX.Loggers.XML.NUnit,
-  DUnitX.TestFramework,
-  HL7Bridge.Tests.Smoke in 'HL7Bridge.Tests.Smoke.pas';
+  DUnitX.TestFramework;
 
 var
   Runner: ITestRunner;
@@ -17,10 +16,8 @@ var
   NUnitLogger: ITestLogger;
 
 begin
-  // Always on in the test project. A leak report here means a failing test.
   ReportMemoryLeaksOnShutdown := True;
   try
-    // Reads command line options, prints help for --help and exits
     TDUnitX.CheckCommandLine;
     Runner := TDUnitX.CreateRunner;
     Runner.UseRTTI := True;

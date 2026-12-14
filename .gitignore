@@ -32,3 +32,4 @@ obj/
 .vscode/
 .idea/
 Thumbs.db
+dunitx-results.xml
