@@ -23,33 +23,42 @@ line. Delphi objects are not garbage collected, so you free what you create.
 
 ## Commands
 
-Run from a RAD Studio command prompt, or call `rsvars.bat` first. Delphi
-builds need Windows. Without Windows and RAD Studio, say "not built, not run"
-and stop. Never report a pass you did not see.
+**Delphi code is built in the IDE, not from the command line.** Delphi 13
+Community Edition does not support command line compiling (verified 14 Dec
+2026: `dcc32.exe` prints "This version of the product does not support command
+line compiling."). Do not try `dcc32`, `msbuild` on a `.dproj`, or workarounds.
+You write the code. The author builds in RAD Studio (Shift+F9) and pastes any
+compiler output. Until then, say "not built, not run". Never report a pass you
+did not see.
+
+Once the author has built, you may run the resulting exe from a shell:
 
 ```bash
-msbuild src/App/HL7Bridge.dproj /t:Build /p:Config=Debug /p:Platform=Win32
-msbuild tests/HL7BridgeTests.dproj /t:Build /p:Config=Debug /p:Platform=Win32
-tests/Win32/Debug/HL7BridgeTests.exe
+tests/Win64/Release/HL7BridgeTests.exe     # DUnitX console runner
 dotnet build api/Hl7Bridge.Api
 dotnet run --project api/Hl7Bridge.Api
 ```
 
 - Keep the API on `net8.0` even if a newer SDK is installed.
+- **Test project platform is probably Win64.** On this install the precompiled
+  DUnitX units exist for Win64 (Release is complete, Debug has one file) and
+  none for Win32. FireDAC SQLite exists for both. The app can stay Win32. Check
+  the real output folder after the first test build and fix the path above.
+- That means the test project may build as Release. Set
+  `ReportMemoryLeaksOnShutdown := True` there without an `{$IFDEF DEBUG}`
+  guard, and keep the guard in the app.
 - DUnitX filters for single fixtures: run the test exe with `--help` and check
   the options on first use. They are not verified yet.
 - Warnings and hints in new code count as failures.
 - `.dproj` and `.dpr` come from the IDE. If missing, say so. Do not hand-write.
-- **Unverified on this machine (checked 14 Dec 2026):** RAD Studio 37.0 is
-  installed, but no `dcc32.exe`, FireDAC units or DUnitX units were found under
-  its `lib` folder. If `msbuild` cannot build a Delphi project, do not work
-  around it. Say so and ask the author to build in the IDE and paste the output.
+- Install: RAD Studio 37.0, `C:\Program Files (x86)\Embarcadero\Studio\37.0`.
 
 ## Definition of done
 
-1. App and tests build with no errors, warnings or hints in new code.
+1. App and tests build in the IDE with no errors, warnings or hints in new
+   code (the author confirms).
 2. Full DUnitX suite passes.
-3. App and test exe close with no leak report (debug build).
+3. App and test exe close with no leak report.
 4. Every `Create` has a `Free`, with ownership stated in a comment.
 5. The test names the requirement it covers in a comment (`// REQ-03`) and has a
    row in `docs/traceability.md`. `README.md` roadmap and `docs/plan.md`
@@ -109,8 +118,9 @@ dotnet run --project api/Hl7Bridge.Api
   hold an object reference and an interface reference to the same instance. The
   interface count can free it under you. `src/Core` uses plain classes with
   explicit `Free`. Interfaces only where VCL or REST require them.
-- `ReportMemoryLeaksOnShutdown := True` under `{$IFDEF DEBUG}` in both `.dpr`
-  files. A leak report is a failing test.
+- `ReportMemoryLeaksOnShutdown := True` in both `.dpr` files: under
+  `{$IFDEF DEBUG}` in the app, unguarded in the test project if it builds as
+  Release (see Commands). A leak report is a failing test.
 
 ## Porting rules
 

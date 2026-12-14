@@ -240,7 +240,7 @@ cd HL7Bridge
 
 ### 2. Build the Delphi app
 
-Open `src/App/HL7Bridge.dproj` in RAD Studio and build for Win32 Debug. The
+Open `src/App/HL7Bridge.dproj` in RAD Studio and build for Win32 Debug (Shift+F9). The
 project file does not exist yet. It is created on day 1 and day 4.
 
 ### 3. Run the API
@@ -298,14 +298,14 @@ Names are a plan. Check the source for what actually exists.
 
 ## Commands
 
-Delphi builds run from a RAD Studio command prompt, or after calling
-`rsvars.bat`.
+Delphi code is built in the RAD Studio IDE (Shift+F9). Delphi 13 Community
+Edition does not support command line compiling, so there is no `msbuild`
+step for the Delphi projects. After building, the test runner is a console exe:
 
 ```bash
-# Delphi (after rsvars.bat)
-msbuild src/App/HL7Bridge.dproj /t:Build /p:Config=Debug /p:Platform=Win32
-msbuild tests/HL7BridgeTests.dproj /t:Build /p:Config=Debug /p:Platform=Win32
-tests/Win32/Debug/HL7BridgeTests.exe          # DUnitX console runner
+# Delphi test runner, after building the test project in the IDE
+# (DUnitX is precompiled for Win64 on this install, so the path may differ)
+tests/Win64/Release/HL7BridgeTests.exe
 
 # .NET API
 dotnet build api/Hl7Bridge.Api
