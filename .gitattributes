@@ -1,0 +1,10 @@
+* text=auto
+# Delphi sources and project files use CRLF
+*.pas text eol=crlf
+*.dpr  text eol=crlf
+*.dpk  text eol=crlf
+*.dproj text eol=crlf
+*.dfm  text eol=crlf
+*.inc  text eol=crlf
+# HL7 messages use CR as the segment separator. Never let git rewrite them.
+*.hl7 -text

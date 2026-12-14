@@ -1,0 +1,34 @@
+# Delphi / RAD Studio
+Win32/
+Win64/
+__history/
+__recovery/
+*.dcu
+*.exe
+*.res
+*.rsm
+*.map
+*.drc
+*.local
+*.identcache
+*.dsk
+*.stat
+*.tvsconfig
+*.otares
+*.~*
+
+# SQLite runtime files
+*.db
+*.sqlite
+*.sqlite3
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db

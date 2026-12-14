@@ -1,0 +1,386 @@
+# HL7Bridge
+
+A small Delphi project that reads HL7 v2 messages, logs them in SQLite, and
+sends the patient data to a .NET 8 API that answers with an ACK. It is a
+**learning port with credit**: the parser is a Delphi rewrite of the
+open-source C# library [Efferent HL7-V2](https://github.com/Efferent-Health/HL7-V2)
+(MIT), wrapped in a VCL app with FireDAC and tested with DUnitX.
+
+> Looking for the AI-agent contribution guide? See [`AGENTS.md`](./AGENTS.md).
+> Third-party credit lives in [`NOTICE.md`](./NOTICE.md).
+> The 10-day build plan is in [`docs/plan.md`](./docs/plan.md).
+
+**Status: Day 0.** The repo is scaffolded. No Delphi code exists yet. The
+sections below describe what is being built, and the roadmap shows what is
+done.
+
+---
+
+## Table of contents
+
+1. [What this is, and what it is not](#what-this-is-and-what-it-is-not)
+2. [Tech stack](#tech-stack)
+3. [Features](#features)
+4. [High-level architecture](#high-level-architecture)
+5. [Sequence diagrams](#sequence-diagrams)
+6. [Getting started](#getting-started)
+7. [Project structure](#project-structure)
+8. [Commands](#commands)
+9. [Database](#database)
+10. [Testing](#testing)
+11. [Roadmap](#roadmap)
+12. [Credits](#credits)
+13. [License](#license)
+
+---
+
+## What this is, and what it is not
+
+- It **is** a way to learn Object Pascal, the RAD Studio workflow, manual
+  memory management and FireDAC by porting something real.
+- It **is** a small example of putting a stable REST API in front of Delphi
+  code, which is how a Delphi desktop app can be modernized step by step.
+- It is **not** production software, and it is not built from scratch. The
+  parser logic follows the Efferent library and each ported unit says so in
+  its header.
+- Delphi already has HL7 libraries. This project does not try to compete with
+  them.
+- Medical-device quality practice (requirements, risks, traceability, review
+  checklist) is included as a lightweight awareness exercise. The project is
+  not certified and not a medical device.
+
+---
+
+## Tech stack
+
+| Layer          | Choice                                                              |
+| -------------- | ------------------------------------------------------------------- |
+| Language       | Object Pascal (Delphi 13, Community Edition)                        |
+| UI             | VCL                                                                 |
+| Database       | SQLite through FireDAC                                              |
+| Parser         | Port of Efferent HL7-V2 (C#, MIT)                                   |
+| REST client    | Delphi `REST.Client` / `System.Net.HttpClient`, `System.JSON`       |
+| API            | .NET 8 minimal API (C#)                                             |
+| Tests          | DUnitX (Delphi), xUnit (API, only if time allows)                   |
+| Leak checking  | `ReportMemoryLeaksOnShutdown` (built-in FastMM)                     |
+| Source control | Git, GitHub                                                         |
+
+The Community Edition licence is fine for learning and a public demo. Do not
+use it for client work.
+
+---
+
+## Features
+
+### Core flow
+
+- Paste an ADT message into the VCL form and see it as a tree of segments,
+  fields, components and sub-components.
+- Read and write values by path, for example `PID.5.1`, including repeated
+  segments and repeated fields.
+- Serialize the message back to text. A parsed message that was not changed
+  must round-trip to identical text.
+- Log every message and its patient in SQLite.
+- Send the patient to the .NET API and show the ACK, or the error.
+
+### Planned safeguards
+
+These come from the risk table in `docs/risks.md` (written on day 8):
+
+- **Exact storage.** PID.5 family name is stored exactly as received, with no
+  trimming or truncation.
+- **No double processing.** The message control id (`MSH.10`) is unique in
+  the log, so the same message is not processed twice.
+- **Atomic logging.** A message and its patient are written in one
+  transaction, so a failure cannot leave one without the other.
+- **No lost messages.** A failed send keeps the message in the log with its
+  error.
+- **Correct ACK.** The ACK code (`AA`, `AE`, `AR`) comes from the API
+  response, never assumed.
+
+### Message path
+
+```
+raw text ─► parse ─► tree view
+              │
+              ├─► SQLite (messages + patients, one transaction)
+              │
+              └─► POST /api/adt ─► ACK ─► shown in the form
+```
+
+---
+
+## High-level architecture
+
+Four parts, one direction of dependency. The parser knows nothing about the
+UI, the database or the network.
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  VCL app (src/App)                                           │
+│  paste box · tree view · log grid · send button              │
+│        │                  │                    │             │
+│        ▼                  ▼                    ▼             │
+│  ┌───────────┐     ┌─────────────┐      ┌─────────────┐      │
+│  │ Core      │     │ Data        │      │ Client      │      │
+│  │ HL7 parser│     │ FireDAC +   │      │ REST client │      │
+│  │ (no VCL)  │     │ SQLite      │      │ + JSON      │      │
+│  └───────────┘     └─────────────┘      └──────┬──────┘      │
+└────────────────────────────────────────────────┼─────────────┘
+                                                 │ HTTP + JSON
+                                                 ▼
+                                      ┌─────────────────────┐
+                                      │ .NET 8 minimal API  │
+                                      │ (api/)  returns ACK │
+                                      └─────────────────────┘
+```
+
+Rules (see `AGENTS.md` for the full list):
+
+- `src/Core` has no VCL, FireDAC or network units in its `uses` clause.
+- Forms wire things together. They hold no parsing, SQL or HTTP logic.
+- All SQL is parameterized and lives in `src/Data`.
+- The API is the only thing the client talks to. It is the seam where legacy
+  code can later be replaced behind a stable contract (strangler fig).
+
+---
+
+## Sequence diagrams
+
+These show the intended behaviour. They are the design, not a record of what
+already works.
+
+### 1. Parse and inspect a message
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant Form as Main form
+    participant P as THL7Message (Core)
+
+    User->>Form: Paste ADT^A01 text
+    Form->>P: Create, then ParseMessage(text)
+    alt malformed
+        P-->>Form: raise EHL7Exception
+        Form-->>User: Show error, nothing stored
+    else valid
+        P-->>Form: segments / fields / components
+        Form-->>User: Fill tree view
+        User->>Form: Ask for PID.5.1
+        Form->>P: GetValue('PID.5.1')
+        P-->>Form: 'Doe'
+    end
+    Form->>P: Free (try/finally)
+```
+
+### 2. Log a message and its patient
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Form as Main form
+    participant Repo as TMessageLog (Data)
+    participant DB as SQLite
+
+    Form->>Repo: Save(message, patient)
+    Repo->>DB: StartTransaction
+    Repo->>DB: INSERT INTO messages (:control_id, :raw, ...)
+    alt duplicate control id
+        DB-->>Repo: constraint error
+        Repo->>DB: Rollback
+        Repo-->>Form: raise EDuplicateMessage
+    else ok
+        Repo->>DB: INSERT INTO patients (:message_id, :family, ...)
+        Repo->>DB: Commit
+        Repo-->>Form: message id
+    end
+```
+
+### 3. Send the patient to the API
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Form as Main form
+    participant C as TBridgeClient (Client)
+    participant API as .NET 8 API
+
+    Form->>C: Send(patient JSON)
+    C->>API: POST /api/adt
+    alt 200 OK
+        API-->>C: { ackCode: "AA", controlId }
+        C-->>Form: ACK
+        Form->>Form: Update log row with ACK
+    else 4xx / 5xx / no connection
+        API-->>C: { ackCode: "AE", text }
+        C-->>Form: raise EBridgeError
+        Form->>Form: Keep message, store the error
+    end
+```
+
+---
+
+## Getting started
+
+### Prerequisites
+
+- Windows 10 or 11
+- [Delphi 13 Community Edition](https://www.embarcadero.com/products/delphi/starter/free-download)
+  (free, needs an Embarcadero account)
+- .NET SDK, for the API (the project targets `net8.0`)
+- Git
+
+### 1. Clone
+
+```bash
+git clone https://github.com/<owner>/HL7Bridge.git
+cd HL7Bridge
+```
+
+### 2. Build the Delphi app
+
+Open `src/App/HL7Bridge.dproj` in RAD Studio and build for Win32 Debug. The
+project file does not exist yet. It is created on day 1 and day 4.
+
+### 3. Run the API
+
+```bash
+dotnet run --project api/Hl7Bridge.Api
+```
+
+The API project is created on day 7. It listens on `http://localhost:5080`
+by default.
+
+### 4. Try it
+
+Paste the contents of [`samples/adt-a01.hl7`](./samples/adt-a01.hl7) into the
+form. The sample uses invented data.
+
+> HL7 v2 separates segments with a carriage return (`\r`), not a line feed.
+> `.gitattributes` marks `*.hl7` as `-text` so git never rewrites them. If an
+> editor converts the line endings, parsing will see one long segment.
+
+---
+
+## Project structure
+
+```
+src/
+├── Core/        Parser port: message, segment, field, component, encoding
+├── Data/        FireDAC connection, schema, message log (parameterized SQL)
+├── Client/      REST client and JSON mapping for the .NET API
+├── App/         VCL project, main form, glue code only
+└── Legacy/      Day 5 only: deliberately messy form, then its refactor
+tests/           DUnitX project and test units
+api/             .NET 8 minimal API (day 7)
+samples/         Sample HL7 messages, invented data
+docs/            Plan, requirements, risks, traceability, checklist, glossary
+```
+
+### Where the C# classes went
+
+| Efferent HL7-V2 (C#)               | HL7Bridge (Delphi)                  |
+| ---------------------------------- | ----------------------------------- |
+| `Message`                          | `THL7Message`                       |
+| `Segment`                          | `THL7Segment`                       |
+| `Field`                            | `THL7Field`                         |
+| `Component`                        | `THL7Component`                     |
+| `SubComponent`                     | `THL7SubComponent`                  |
+| `MessageElement`                   | `THL7Element` (base class)          |
+| `HL7Encoding`                      | `THL7Encoding`                      |
+| `HL7Exception`                     | `EHL7Exception`                     |
+| `*Collection`                      | `TObjectList<T>` (owns its items)   |
+
+Names are a plan. Check the source for what actually exists.
+
+---
+
+## Commands
+
+Delphi builds run from a RAD Studio command prompt, or after calling
+`rsvars.bat`.
+
+```bash
+# Delphi (after rsvars.bat)
+msbuild src/App/HL7Bridge.dproj /t:Build /p:Config=Debug /p:Platform=Win32
+msbuild tests/HL7BridgeTests.dproj /t:Build /p:Config=Debug /p:Platform=Win32
+tests/Win32/Debug/HL7BridgeTests.exe          # DUnitX console runner
+
+# .NET API
+dotnet build api
+dotnet run --project api/Hl7Bridge.Api
+```
+
+Run the DUnitX suite and start the app once with leak reporting on before
+proposing a change.
+
+---
+
+## Database
+
+SQLite through FireDAC. The planned schema is small on purpose.
+
+| Table      | Purpose                                                    |
+| ---------- | ---------------------------------------------------------- |
+| `messages` | Raw text, type, control id (unique), received time, ACK    |
+| `patients` | Patient fields from PID, one row per message, FK to message |
+
+- All statements use parameters (`ParamByName`). No SQL is built by joining
+  strings, except in the `Legacy` form on purpose, before its refactor.
+- A message and its patient are inserted in one transaction.
+- One index, on the column the log is searched by. The reason and the query
+  it speeds up go in a short SQL note in this README once it exists.
+
+---
+
+## Testing
+
+- Framework: DUnitX.
+- Target: at least 20 tests, covering empty fields, escape characters and
+  repetitions, plus path get/set and the round trip.
+- Every requirement in `docs/requirements.md` links to the test that checks
+  it in `docs/traceability.md`.
+- Rule: anything that ends up on a label or a bill gets a test first.
+- Leaks: the app and the test runner both set `ReportMemoryLeaksOnShutdown`
+  in debug builds. The final build must close without a leak report.
+
+---
+
+## Roadmap
+
+| Day | Work | Status |
+| --- | ---- | ------ |
+| 0   | Repo, README, AGENTS, licence and credit | done |
+| 1   | Install Delphi, hello VCL form, cheat sheet | todo |
+| 2   | Port model classes, parse an ADT^A01 | todo |
+| 3   | Path access, set, serialize, escapes, 20 tests (milestone 1) | todo |
+| 4   | VCL form, tree view, FireDAC SQLite log | todo |
+| 5   | Legacy-style form, then refactor | todo |
+| 6   | Leak hunt and debugger tour | todo |
+| 7   | .NET 8 API and Delphi REST client (milestone 2) | todo |
+| 8   | Quality docs and pharmacy glossary | todo |
+| 9   | README polish, screenshots, demo | todo |
+| 10  | Buffer, optional MLLP listener with Indy | todo |
+
+Details per day are in [`docs/plan.md`](./docs/plan.md).
+
+---
+
+## Credits
+
+- **Efferent, Inc.** wrote the HL7-V2 library this parser is ported from
+  (MIT): <https://github.com/Efferent-Health/HL7-V2>
+- Their library builds on Jayant Singh's
+  [hl7-cSharp-parser](https://github.com/j4jayant/hl7-cSharp-parser) and on
+  field encoding methods from elomagic's
+  [hl7inspector](https://github.com/elomagic/hl7inspector).
+
+The full notice is in [`NOTICE.md`](./NOTICE.md).
+
+---
+
+## License
+
+MIT. See [`LICENSE`](./LICENSE). The original copyright notice from Efferent,
+Inc. is kept as the licence requires.
