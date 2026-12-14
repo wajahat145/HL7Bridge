@@ -308,7 +308,7 @@ msbuild tests/HL7BridgeTests.dproj /t:Build /p:Config=Debug /p:Platform=Win32
 tests/Win32/Debug/HL7BridgeTests.exe          # DUnitX console runner
 
 # .NET API
-dotnet build api
+dotnet build api/Hl7Bridge.Api
 dotnet run --project api/Hl7Bridge.Api
 ```
 
