@@ -1,9 +1,18 @@
 # Traceability
 
 Stub. Add one row per test as it is written. Completed on day 8.
+"Not run" means no run seen yet. Update the result only after running the exe.
 
 | Requirement | DUnitX test | Result |
 | --- | --- | --- |
-| REQ-01 | (to be written) | not run |
-| REQ-02 | (to be written) | not run |
-| REQ-03 | (to be written) | not run |
+| REQ-01 | (to be written, needs the message class) | not run |
+| REQ-02 | (to be written, needs the message class) | not run |
+| REQ-03 | `TExceptionTests.Constants_BadMessage_HasUpstreamText` | pass (2026-12-15) |
+| REQ-03 | `TEncodingTests.EvaluateDelimiters_TooShort_RaisesBadMessage` | pass (2026-12-15) |
+| REQ-03 | `TEncodingTests.EvaluateSegmentDelimiter_NoneFound_RaisesBadMessage` | pass (2026-12-15) |
+| REQ-03 | (still to be written: no MSH, no `MSH.10`, needs the message class) | not run |
+| REQ-04 | `TEncodingTests.Encode_PlainText_IsUnchanged` | pass (2026-12-15) |
+| REQ-04 | `TEncodingTests.Encode_EveryDelimiter_IsEscaped` | pass (2026-12-15) |
+| REQ-04 | `TEncodingTests.Encode_CrAndLf_BecomeHexEscapes` | pass (2026-12-15) |
+| REQ-04 | `TEncodingTests.Decode_StandardSequences_GiveTheDelimiters` | pass (2026-12-15) |
+| REQ-04 | `TEncodingTests.Decode_ReversesEncode` | pass (2026-12-15) |

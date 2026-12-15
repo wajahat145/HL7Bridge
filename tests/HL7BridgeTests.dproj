@@ -64,6 +64,10 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
+        <DCCReference Include="..\src\Core\HL7Bridge.Core.Exceptions.pas"/>
+        <DCCReference Include="..\src\Core\HL7Bridge.Core.Encoding.pas"/>
+        <DCCReference Include="HL7Bridge.Tests.Exceptions.pas"/>
+        <DCCReference Include="HL7Bridge.Tests.Encoding.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

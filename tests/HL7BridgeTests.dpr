@@ -7,7 +7,11 @@ uses
   System.SysUtils,
   DUnitX.Loggers.Console,
   DUnitX.Loggers.XML.NUnit,
-  DUnitX.TestFramework;
+  DUnitX.TestFramework,
+  HL7Bridge.Core.Exceptions in '..\src\Core\HL7Bridge.Core.Exceptions.pas',
+  HL7Bridge.Core.Encoding in '..\src\Core\HL7Bridge.Core.Encoding.pas',
+  HL7Bridge.Tests.Exceptions in 'HL7Bridge.Tests.Exceptions.pas',
+  HL7Bridge.Tests.Encoding in 'HL7Bridge.Tests.Encoding.pas';
 
 var
   Runner: ITestRunner;
