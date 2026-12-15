@@ -368,10 +368,6 @@ SQLite through FireDAC. The planned schema is small on purpose.
 
 - **Efferent, Inc.** wrote the HL7-V2 library this parser is ported from
   (MIT): <https://github.com/Efferent-Health/HL7-V2>
-- Their library builds on Jayant Singh's
-  [hl7-cSharp-parser](https://github.com/j4jayant/hl7-cSharp-parser) and on
-  field encoding methods from elomagic's
-  [hl7inspector](https://github.com/elomagic/hl7inspector).
 
 The full notice is in [`NOTICE.md`](./NOTICE.md).
 

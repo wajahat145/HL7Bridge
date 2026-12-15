@@ -9,13 +9,6 @@ C# library **HL7-V2** by Efferent, Inc.
 - License: MIT, Copyright (c) 2025 Efferent, Inc. The full notice is kept in
   [`LICENSE`](./LICENSE).
 
-The upstream project in turn credits:
-
-- Jayant Singh's HL7 parser, the foundation of the library:
-  <https://github.com/j4jayant/hl7-cSharp-parser>
-- The field encoding and decoding methods from `hl7inspector` by elomagic:
-  <https://github.com/elomagic/hl7inspector>
-
 ## What is and is not original here
 
 | Part | Origin |
