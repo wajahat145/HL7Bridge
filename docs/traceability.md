@@ -20,3 +20,10 @@ Stub. Add one row per test as it is written. Completed on day 8.
 | REQ-04 | `TSubComponentTests.EncodedValue_EscapedText_RoundTrips` | pass (2026-12-15) |
 | REQ-04 | `TComponentTests.Value_DecodesTheWholeText_PartsKeepTheirOwnEscapes` | pass (2026-12-15) |
 | REQ-04 | `TComponentTests.AppendTo_PartWithDelimiterInText_EscapesIt` | pass (2026-12-15) |
+| REQ-01 | `TFieldTests.AppendTo_Components_RoundTrips` | pass (2026-12-15) |
+| REQ-01 | `TFieldTests.AppendTo_Repetitions_RoundTrips` | pass (2026-12-15) |
+| REQ-01 | `TFieldTests.AppendTo_EscapesAndSubComponents_RoundTrips` | pass (2026-12-15) |
+| REQ-01 | `TFieldTests.AppendTo_PresentButNull_KeepsQuotes` | pass (2026-12-15) |
+| REQ-04 | `TFieldTests.Create_EscapedTilde_IsNotARepetition` | pass (2026-12-15) |
+| REQ-04 | `TFieldTests.Value_DecodesTheWholeText` | pass (2026-12-15) |
+| REQ-04 | `TFieldTests.AppendTo_ComponentWithCaret_EscapesIt` | pass (2026-12-15) |

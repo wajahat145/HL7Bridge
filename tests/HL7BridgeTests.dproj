@@ -69,9 +69,11 @@
         <DCCReference Include="..\src\Core\HL7Bridge.Core.Element.pas"/>
         <DCCReference Include="..\src\Core\HL7Bridge.Core.SubComponent.pas"/>
         <DCCReference Include="..\src\Core\HL7Bridge.Core.Component.pas"/>
+        <DCCReference Include="..\src\Core\HL7Bridge.Core.Field.pas"/>
         <DCCReference Include="HL7Bridge.Tests.Exceptions.pas"/>
         <DCCReference Include="HL7Bridge.Tests.Encoding.pas"/>
         <DCCReference Include="HL7Bridge.Tests.Elements.pas"/>
+        <DCCReference Include="HL7Bridge.Tests.Field.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

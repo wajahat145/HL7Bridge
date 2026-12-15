@@ -13,9 +13,11 @@ uses
   HL7Bridge.Core.Element in '..\src\Core\HL7Bridge.Core.Element.pas',
   HL7Bridge.Core.SubComponent in '..\src\Core\HL7Bridge.Core.SubComponent.pas',
   HL7Bridge.Core.Component in '..\src\Core\HL7Bridge.Core.Component.pas',
+  HL7Bridge.Core.Field in '..\src\Core\HL7Bridge.Core.Field.pas',
   HL7Bridge.Tests.Exceptions in 'HL7Bridge.Tests.Exceptions.pas',
   HL7Bridge.Tests.Encoding in 'HL7Bridge.Tests.Encoding.pas',
-  HL7Bridge.Tests.Elements in 'HL7Bridge.Tests.Elements.pas';
+  HL7Bridge.Tests.Elements in 'HL7Bridge.Tests.Elements.pas',
+  HL7Bridge.Tests.Field in 'HL7Bridge.Tests.Field.pas';
 
 var
   Runner: ITestRunner;
