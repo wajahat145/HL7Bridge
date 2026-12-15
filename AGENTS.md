@@ -3,7 +3,9 @@
 Learning port of the C# parser Efferent HL7-V2 (MIT) to Delphi 13 Community
 Edition. VCL form, FireDAC + SQLite log, DUnitX tests, REST call to a .NET 8
 API. Scope is one parser, one form, two tables, one endpoint. Build only what
-`docs/plan.md` lists. If it is not there, ask first.
+`docs/plan.md` lists. That file is private: it is git-ignored and exists only
+on the author's machine, so never commit it or quote it in public files. If it
+is not there, ask first.
 
 The author knows C# well, Delphi barely. Do not translate C# habits line by
 line. Delphi objects are not garbage collected, so you free what you create.

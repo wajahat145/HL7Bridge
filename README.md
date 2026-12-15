@@ -8,7 +8,6 @@ open-source C# library [Efferent HL7-V2](https://github.com/Efferent-Health/HL7-
 
 > Looking for the AI-agent contribution guide? See [`AGENTS.md`](./AGENTS.md).
 > Third-party credit lives in [`NOTICE.md`](./NOTICE.md).
-> The 10-day build plan is in [`docs/plan.md`](./docs/plan.md).
 
 **Status: Day 0.** The repo is scaffolded. No Delphi code exists yet. The
 sections below describe what is being built, and the roadmap shows what is
@@ -362,8 +361,6 @@ SQLite through FireDAC. The planned schema is small on purpose.
 | 8   | Quality docs and pharmacy glossary | todo |
 | 9   | README polish, screenshots, demo | todo |
 | 10  | Buffer, optional MLLP listener with Indy | todo |
-
-Details per day are in [`docs/plan.md`](./docs/plan.md).
 
 ---
 

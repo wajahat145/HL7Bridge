@@ -33,3 +33,6 @@ obj/
 .idea/
 Thumbs.db
 dunitx-results.xml
+
+# Private planning notes: never commit
+docs/plan.md
