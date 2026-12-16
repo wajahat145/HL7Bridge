@@ -365,7 +365,7 @@ SQLite through FireDAC. The planned schema is small on purpose.
 | 3   | Path access, set, serialize, escapes, tests (milestone 1) | done, 186 tests green |
 | 4   | VCL form, tree view | done. FireDAC SQLite log: next |
 | 5   | Legacy-style form, then refactor | next |
-| 6   | Leak hunt and debugger tour | next. Leak reporting is on; app and tests closed without a report |
+| 6   | Leak hunt and debugger tour | next. Leak reporting is on; the test runner closed without a report |
 | 7   | .NET 8 API and Delphi REST client (milestone 2) | next |
 | 8   | Quality docs and pharmacy glossary | partly: requirements and traceability stubs, one pharmacy sample |
 | 9   | README polish, screenshots, demo | screenshots next |
