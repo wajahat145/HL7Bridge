@@ -77,6 +77,8 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
+        <DCCReference Include="HL7Bridge.App.MessageView.pas"/>
+        <DCCReference Include="HL7Bridge.App.TreeFiller.pas"/>
         <DCCReference Include="HL7Bridge.App.MainForm.pas">
             <Form>MainForm</Form>
             <FormType>dfm</FormType>

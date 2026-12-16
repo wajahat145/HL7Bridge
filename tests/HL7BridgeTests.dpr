@@ -22,7 +22,9 @@ uses
   HL7Bridge.Tests.Elements in 'HL7Bridge.Tests.Elements.pas',
   HL7Bridge.Tests.Field in 'HL7Bridge.Tests.Field.pas',
   HL7Bridge.Tests.Segment in 'HL7Bridge.Tests.Segment.pas',
-  HL7Bridge.Tests.Message in 'HL7Bridge.Tests.Message.pas';
+  HL7Bridge.Tests.Message in 'HL7Bridge.Tests.Message.pas',
+  HL7Bridge.App.MessageView in '..\src\App\HL7Bridge.App.MessageView.pas',
+  HL7Bridge.Tests.MessageView in 'HL7Bridge.Tests.MessageView.pas';
 
 var
   Runner: ITestRunner;

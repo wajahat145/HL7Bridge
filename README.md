@@ -9,9 +9,11 @@ open-source C# library [Efferent HL7-V2](https://github.com/Efferent-Health/HL7-
 > Looking for the AI-agent contribution guide? See [`AGENTS.md`](./AGENTS.md).
 > Third-party credit lives in [`NOTICE.md`](./NOTICE.md).
 
-**Status: Day 0.** The repo is scaffolded. No Delphi code exists yet. The
-sections below describe what is being built, and the roadmap shows what is
-done.
+**Status: parser and one form done (reduced scope, 16 Dec 2026).** The parser
+and the VCL form are built in the Delphi IDE, and the DUnitX suite (186 tests)
+ran green with no leak report. The SQLite log, the .NET API and the REST
+client are not built yet: they are marked "next" in the roadmap. The sections
+below describe the full design; the roadmap shows what exists.
 
 ---
 
@@ -79,12 +81,19 @@ use it for client work.
   segments and repeated fields.
 - Serialize the message back to text. A parsed message that was not changed
   must round-trip to identical text.
-- Log every message and its patient in SQLite.
-- Send the patient to the .NET API and show the ACK, or the error.
+- Log every message and its patient in SQLite. *(next, not built)*
+- Send the patient to the .NET API and show the ACK, or the error. *(next,
+  not built)*
+
+What the form does today: paste or load a message, parse it, see the tree, a
+summary of `MSH.9`, `MSH.10`, `PID.3`, `PID.5` and `PID.7`, a path lookup, and
+a label that says whether the message writes back identically. Two invented
+samples are in `samples/` (an ADT^A01 and a pharmacy RDE^O11).
 
 ### Planned safeguards
 
-These come from the risk table in `docs/risks.md` (written on day 8):
+These are plans, not features of the current build. Only exact `PID.5`
+reading is implemented and tested today:
 
 - **Exact storage.** PID.5 family name is stored exactly as received, with no
   trimming or truncation.
@@ -351,16 +360,16 @@ SQLite through FireDAC. The planned schema is small on purpose.
 | Day | Work | Status |
 | --- | ---- | ------ |
 | 0   | Repo, README, AGENTS, licence and credit | done |
-| 1   | Install Delphi, hello VCL form, cheat sheet | installed; project files generated, not yet opened in the IDE |
-| 2   | Port model classes, parse an ADT^A01 | todo |
-| 3   | Path access, set, serialize, escapes, 20 tests (milestone 1) | todo |
-| 4   | VCL form, tree view, FireDAC SQLite log | todo |
-| 5   | Legacy-style form, then refactor | todo |
-| 6   | Leak hunt and debugger tour | todo |
-| 7   | .NET 8 API and Delphi REST client (milestone 2) | todo |
-| 8   | Quality docs and pharmacy glossary | todo |
-| 9   | README polish, screenshots, demo | todo |
-| 10  | Buffer, optional MLLP listener with Indy | todo |
+| 1   | Install Delphi, hello VCL form | done |
+| 2   | Port model classes, parse an ADT^A01 | done |
+| 3   | Path access, set, serialize, escapes, tests (milestone 1) | done, 186 tests green |
+| 4   | VCL form, tree view | done. FireDAC SQLite log: next |
+| 5   | Legacy-style form, then refactor | next |
+| 6   | Leak hunt and debugger tour | next. Leak reporting is on; app and tests closed without a report |
+| 7   | .NET 8 API and Delphi REST client (milestone 2) | next |
+| 8   | Quality docs and pharmacy glossary | partly: requirements and traceability stubs, one pharmacy sample |
+| 9   | README polish, screenshots, demo | screenshots next |
+| 10  | Buffer, optional MLLP listener with Indy | not planned |
 
 ---
 

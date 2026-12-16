@@ -44,3 +44,7 @@ Stub. Add one row per test as it is written. Completed on day 8.
 | REQ-04 | `TFieldTests.AppendTo_ComponentWithCaret_EscapesIt` | pass (2026-12-15) |
 | REQ-04 | `TSegmentTests.Create_EscapedField_ValueDecodes` | pass (2026-12-16) |
 | REQ-04 | `TMessageTests.GetValue_EscapedField_DecodesOnce` | pass (2026-12-16) |
+| REQ-02 | `TMessageViewTests.Summary_Sample_ReturnsPatientNameAndId` | pass (2026-12-16) |
+| REQ-02 | `TMessageViewTests.Summary_NameWithSpacesAndCase_IsNotChanged` | pass (2026-12-16) |
+| REQ-01 | `TMessageViewTests.RoundTrips_UnchangedMessage_IsTrue` | pass (2026-12-16) |
+| REQ-03 | `TMessageViewTests.Create_NotAMessage_RaisesEHL7Exception` | pass (2026-12-16) |

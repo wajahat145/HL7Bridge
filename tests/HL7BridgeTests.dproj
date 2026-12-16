@@ -88,6 +88,8 @@
         <DCCReference Include="HL7Bridge.Tests.Field.pas"/>
         <DCCReference Include="HL7Bridge.Tests.Segment.pas"/>
         <DCCReference Include="HL7Bridge.Tests.Message.pas"/>
+        <DCCReference Include="..\src\App\HL7Bridge.App.MessageView.pas"/>
+        <DCCReference Include="HL7Bridge.Tests.MessageView.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
