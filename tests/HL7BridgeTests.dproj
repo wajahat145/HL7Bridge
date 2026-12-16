@@ -29,6 +29,12 @@
         <CfgParent>Base</CfgParent>
         <Base>true</Base>
     </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Cfg_2)'=='true') or '$(Cfg_2_Win64)'!=''">
+        <Cfg_2_Win64>true</Cfg_2_Win64>
+        <CfgParent>Cfg_2</CfgParent>
+        <Cfg_2>true</Cfg_2>
+        <Base>true</Base>
+    </PropertyGroup>
     <PropertyGroup Condition="'$(Base)'!=''">
         <SanitizedProjectName>HL7BridgeTests</SanitizedProjectName>
         <DCC_ConsoleTarget>true</DCC_ConsoleTarget>
@@ -60,6 +66,9 @@
         <DCC_GenerateStackFrames>true</DCC_GenerateStackFrames>
         <DCC_SymbolReferenceInfo>2</DCC_SymbolReferenceInfo>
     </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
+        <Debugger_RunParams>--exitbehavior:Pause</Debugger_RunParams>
+    </PropertyGroup>
     <ItemGroup>
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
@@ -70,10 +79,15 @@
         <DCCReference Include="..\src\Core\HL7Bridge.Core.SubComponent.pas"/>
         <DCCReference Include="..\src\Core\HL7Bridge.Core.Component.pas"/>
         <DCCReference Include="..\src\Core\HL7Bridge.Core.Field.pas"/>
+        <DCCReference Include="..\src\Core\HL7Bridge.Core.Segment.pas"/>
+        <DCCReference Include="..\src\Core\HL7Bridge.Core.MessageHelper.pas"/>
+        <DCCReference Include="..\src\Core\HL7Bridge.Core.Message.pas"/>
         <DCCReference Include="HL7Bridge.Tests.Exceptions.pas"/>
         <DCCReference Include="HL7Bridge.Tests.Encoding.pas"/>
         <DCCReference Include="HL7Bridge.Tests.Elements.pas"/>
         <DCCReference Include="HL7Bridge.Tests.Field.pas"/>
+        <DCCReference Include="HL7Bridge.Tests.Segment.pas"/>
+        <DCCReference Include="HL7Bridge.Tests.Message.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

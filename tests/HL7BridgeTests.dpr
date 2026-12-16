@@ -14,10 +14,15 @@ uses
   HL7Bridge.Core.SubComponent in '..\src\Core\HL7Bridge.Core.SubComponent.pas',
   HL7Bridge.Core.Component in '..\src\Core\HL7Bridge.Core.Component.pas',
   HL7Bridge.Core.Field in '..\src\Core\HL7Bridge.Core.Field.pas',
+  HL7Bridge.Core.Segment in '..\src\Core\HL7Bridge.Core.Segment.pas',
+  HL7Bridge.Core.MessageHelper in '..\src\Core\HL7Bridge.Core.MessageHelper.pas',
+  HL7Bridge.Core.Message in '..\src\Core\HL7Bridge.Core.Message.pas',
   HL7Bridge.Tests.Exceptions in 'HL7Bridge.Tests.Exceptions.pas',
   HL7Bridge.Tests.Encoding in 'HL7Bridge.Tests.Encoding.pas',
   HL7Bridge.Tests.Elements in 'HL7Bridge.Tests.Elements.pas',
-  HL7Bridge.Tests.Field in 'HL7Bridge.Tests.Field.pas';
+  HL7Bridge.Tests.Field in 'HL7Bridge.Tests.Field.pas',
+  HL7Bridge.Tests.Segment in 'HL7Bridge.Tests.Segment.pas',
+  HL7Bridge.Tests.Message in 'HL7Bridge.Tests.Message.pas';
 
 var
   Runner: ITestRunner;
