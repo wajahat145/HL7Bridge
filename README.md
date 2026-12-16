@@ -29,9 +29,10 @@ below describe the full design; the roadmap shows what exists.
 8. [Commands](#commands)
 9. [Database](#database)
 10. [Testing](#testing)
-11. [Roadmap](#roadmap)
-12. [Credits](#credits)
-13. [License](#license)
+11. [Demo script](#demo-script)
+12. [Roadmap](#roadmap)
+13. [Credits](#credits)
+14. [License](#license)
 
 ---
 
@@ -352,6 +353,38 @@ SQLite through FireDAC. The planned schema is small on purpose.
 - Rule: anything that ends up on a label or a bill gets a test first.
 - Leaks: the app and the test runner both set `ReportMemoryLeaksOnShutdown`
   in debug builds. The final build must close without a leak report.
+
+---
+
+## Demo script
+
+About two minutes. All sample data is invented. Say plainly that this is a
+learning port of Efferent's C# parser, not production software.
+
+1. **Open (15 s).** Start the app. "This is a Delphi port of an open-source C#
+   HL7 v2 parser, with credit to Efferent in `NOTICE.md`. I wrote the Delphi
+   classes myself, one at a time, and tested each one."
+2. **Load and parse (30 s).** Press **Load file...** and pick
+   `samples/adt-a01.hl7`, then **Parse**. Point at the tree: segment, field,
+   component. "`PID.5` is the patient name, `PID.3` the id, `MSH.10` the
+   control id." Point at the summary panel, then at the status line: "The
+   message writes back to identical text."
+3. **Read by path (20 s).** In the path box type `PID.5.2` and press **Read**.
+   "Paths are 1-based like the HL7 spec. Delphi strings are 1-based but its
+   lists and arrays are 0-based, so the code converts in a few commented
+   places."
+4. **Second message (20 s).** Load `samples/rde-o11-pharmacy.hl7` and parse it.
+   "Same parser, a pharmacy order, `RDE^O11`."
+5. **Bad input (15 s).** Clear the box, type `PID|1||123`, press **Parse**.
+   "Not starting with `MSH` raises `EHL7Exception`. Nothing is shown and
+   nothing is stored."
+6. **Close (20 s).** Show the test run: "One fixture per class, every
+   requirement is mapped to a test in `docs/traceability.md`. The runner
+   reports leaks, and it closes clean." Then close the app and say what the
+   leak report showed.
+
+If asked what is missing: the SQLite log, the .NET API with the ACK, and the
+legacy-form refactor are next. They are not built.
 
 ---
 
