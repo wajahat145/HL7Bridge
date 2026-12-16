@@ -1,10 +1,10 @@
 # HL7Bridge
 
-A small Delphi project that reads HL7 v2 messages, logs them in SQLite, and
-sends the patient data to a .NET 8 API that answers with an ACK. It is a
-**learning port with credit**: the parser is a Delphi rewrite of the
-open-source C# library [Efferent HL7-V2](https://github.com/Efferent-Health/HL7-V2)
-(MIT), wrapped in a VCL app with FireDAC and tested with DUnitX.
+A small Delphi project that reads HL7 v2 messages and shows them in a VCL
+form. It is a **learning port with credit**: the parser is a Delphi rewrite of
+the open-source C# library [Efferent HL7-V2](https://github.com/Efferent-Health/HL7-V2)
+(MIT), tested with DUnitX. The design also covers a SQLite log (FireDAC) and a
+.NET 8 API that answers with an ACK; those two parts are planned, not built.
 
 > Looking for the AI-agent contribution guide? See [`AGENTS.md`](./AGENTS.md).
 > Third-party credit lives in [`NOTICE.md`](./NOTICE.md).
@@ -38,10 +38,10 @@ below describe the full design; the roadmap shows what exists.
 
 ## What this is, and what it is not
 
-- It **is** a way to learn Object Pascal, the RAD Studio workflow, manual
-  memory management and FireDAC by porting something real.
-- It **is** a small example of putting a stable REST API in front of Delphi
-  code, which is how a Delphi desktop app can be modernized step by step.
+- It **is** a way to learn Object Pascal, the RAD Studio workflow and manual
+  memory management by porting something real. FireDAC is planned.
+- It **is** meant to grow into a small example of putting a stable REST API in
+  front of Delphi code (planned, not built).
 - It is **not** production software, and it is not built from scratch. The
   parser logic follows the Efferent library and each ported unit says so in
   its header.
@@ -59,10 +59,10 @@ below describe the full design; the roadmap shows what exists.
 | -------------- | ------------------------------------------------------------------- |
 | Language       | Object Pascal (Delphi 13, Community Edition)                        |
 | UI             | VCL                                                                 |
-| Database       | SQLite through FireDAC                                              |
+| Database       | SQLite through FireDAC (planned)                                    |
 | Parser         | Port of Efferent HL7-V2 (C#, MIT)                                   |
-| REST client    | Delphi `REST.Client` / `System.Net.HttpClient`, `System.JSON`       |
-| API            | .NET 8 minimal API (C#)                                             |
+| REST client    | Delphi `REST.Client` / `System.Net.HttpClient`, `System.JSON` (planned) |
+| API            | .NET 8 minimal API (C#) (planned)                                   |
 | Tests          | DUnitX (Delphi), xUnit (API, only if time allows)                   |
 | Leak checking  | `ReportMemoryLeaksOnShutdown` (built-in FastMM)                     |
 | Source control | Git, GitHub                                                         |
@@ -122,7 +122,8 @@ raw text ─► parse ─► tree view
 ## High-level architecture
 
 Four parts, one direction of dependency. The parser knows nothing about the
-UI, the database or the network.
+UI, the database or the network. Built today: `Core` and the form in `App`.
+`Data`, `Client` and the API are planned.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -243,28 +244,26 @@ sequenceDiagram
 ### 1. Clone
 
 ```bash
-git clone https://github.com/<owner>/HL7Bridge.git
+git clone https://github.com/wajahat145/HL7Bridge.git
 cd HL7Bridge
 ```
 
 ### 2. Build the Delphi app
 
-Open `src/App/HL7Bridge.dproj` in RAD Studio and build for Win32 Debug (Shift+F9). The
-project file does not exist yet. It is created on day 1 and day 4.
+Open `src/App/HL7Bridge.dproj` in RAD Studio and build for Win32 Debug
+(Shift+F9), then run it. To build and run the tests, open
+`tests/HL7BridgeTests.dproj` the same way (Win64 Debug).
 
 ### 3. Run the API
 
-```bash
-dotnet run --project api/Hl7Bridge.Api
-```
-
-The API project is created on day 7. It listens on `http://localhost:5080`
-by default.
+Not built yet. The `api/` folder is a placeholder.
 
 ### 4. Try it
 
-Paste the contents of [`samples/adt-a01.hl7`](./samples/adt-a01.hl7) into the
-form. The sample uses invented data.
+Press **Load file...** and pick
+[`samples/adt-a01.hl7`](./samples/adt-a01.hl7) or
+[`samples/rde-o11-pharmacy.hl7`](./samples/rde-o11-pharmacy.hl7), then
+**Parse**. Both samples use invented data. See the demo script below.
 
 > HL7 v2 separates segments with a carriage return (`\r`), not a line feed.
 > `.gitattributes` marks `*.hl7` as `-text` so git never rewrites them. If an
@@ -277,14 +276,14 @@ form. The sample uses invented data.
 ```
 src/
 ├── Core/        Parser port: message, segment, field, component, encoding
-├── Data/        FireDAC connection, schema, message log (parameterized SQL)
-├── Client/      REST client and JSON mapping for the .NET API
-├── App/         VCL project, main form, glue code only
-└── Legacy/      Day 5 only: deliberately messy form, then its refactor
+├── Data/        planned: FireDAC connection, schema, message log (empty)
+├── Client/      planned: REST client and JSON mapping (empty)
+├── App/         VCL project, main form, message view and tree filler
+└── Legacy/      planned: deliberately messy form, then its refactor (empty)
 tests/           DUnitX project and test units
-api/             .NET 8 minimal API (day 7)
+api/             planned: .NET 8 minimal API (empty)
 samples/         Sample HL7 messages, invented data
-docs/            Plan, requirements, risks, traceability, checklist, glossary
+docs/            Requirements and traceability (stubs)
 ```
 
 ### Where the C# classes went
@@ -299,9 +298,11 @@ docs/            Plan, requirements, risks, traceability, checklist, glossary
 | `MessageElement`                   | `THL7Element` (base class)          |
 | `HL7Encoding`                      | `THL7Encoding`                      |
 | `HL7Exception`                     | `EHL7Exception`                     |
+| `MessageHelper`                    | `THL7MessageHelper` (parts only)    |
 | `*Collection`                      | `TObjectList<T>` (owns its items)   |
 
-Names are a plan. Check the source for what actually exists.
+`GetACK`, `GetNACK`, MLLP and the async writers are not ported. Each ported
+unit lists its deliberate differences from upstream in its header comment.
 
 ---
 
@@ -316,10 +317,9 @@ step for the Delphi projects. After building, the test runner is a console exe:
 # (DUnitX is precompiled for Win64 on this install, so the path may differ)
 tests/Win64/Debug/HL7BridgeTests.exe
 
-# .NET API
-dotnet build api/Hl7Bridge.Api
-dotnet run --project api/Hl7Bridge.Api
 ```
+
+The .NET API does not exist yet, so there are no `dotnet` commands to run.
 
 Run the DUnitX suite and start the app once with leak reporting on before
 proposing a change.
@@ -328,7 +328,7 @@ proposing a change.
 
 ## Database
 
-SQLite through FireDAC. The planned schema is small on purpose.
+Not built yet. SQLite through FireDAC is planned, with a small schema on purpose.
 
 | Table      | Purpose                                                    |
 | ---------- | ---------------------------------------------------------- |
@@ -346,13 +346,15 @@ SQLite through FireDAC. The planned schema is small on purpose.
 ## Testing
 
 - Framework: DUnitX.
-- Target: at least 20 tests, covering empty fields, escape characters and
-  repetitions, plus path get/set and the round trip.
+- Current run: 186 tests, one fixture per class (encoding, exceptions,
+  elements, field, segment, message, message view). They cover empty fields,
+  escape characters, repetitions, path get/set, bad messages and the round
+  trip.
 - Every requirement in `docs/requirements.md` links to the test that checks
   it in `docs/traceability.md`.
 - Rule: anything that ends up on a label or a bill gets a test first.
 - Leaks: the app and the test runner both set `ReportMemoryLeaksOnShutdown`
-  in debug builds. The final build must close without a leak report.
+  in debug builds. Both closed without a leak report on 16 Dec 2026.
 
 ---
 
