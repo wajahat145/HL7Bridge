@@ -401,7 +401,7 @@ legacy-form refactor are next. They are not built.
 | 6   | Leak hunt and debugger tour | next. Leak reporting is on; the app and the test runner both closed without a report |
 | 7   | .NET 8 API and Delphi REST client (milestone 2) | next |
 | 8   | Quality docs and pharmacy glossary | partly: requirements and traceability stubs, one pharmacy sample |
-| 9   | README polish, screenshots, demo | screenshots next |
+| 9   | README polish, screenshots, demo | demo script written; no screenshots planned |
 | 10  | Buffer, optional MLLP listener with Indy | not planned |
 
 ---
