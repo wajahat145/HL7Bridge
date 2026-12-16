@@ -2,10 +2,10 @@
 
 Learning port of the C# parser Efferent HL7-V2 (MIT) to Delphi 13 Community
 Edition. VCL form, FireDAC + SQLite log, DUnitX tests, REST call to a .NET 8
-API. Scope is one parser, one form, two tables, one endpoint. Build only what
-`docs/plan.md` lists. That file is private: it is git-ignored and exists only
-on the author's machine, so never commit it or quote it in public files. If it
-is not there, ask first.
+API. Built so far: one parser and one form. Planned: two tables and one
+endpoint. Build only the agreed scope, which the author keeps in a private,
+git-ignored notes file on their machine. Never commit it or quote it in public
+files. If it is not there, ask first.
 
 The author knows C# well, Delphi barely. Do not translate C# habits line by
 line. Delphi objects are not garbage collected, so you free what you create.
@@ -69,8 +69,8 @@ dotnet run --project api/Hl7Bridge.Api
 3. App and test exe close with no leak report.
 4. Every `Create` has a `Free`, with ownership stated in a comment.
 5. The test names the requirement it covers in a comment (`// REQ-03`) and has a
-   row in `docs/traceability.md`. `README.md` roadmap and `docs/plan.md`
-   updated if scope moved.
+   row in `docs/traceability.md`. `README.md` roadmap and the private
+   notes updated if scope moved.
 
 ## When stuck
 
@@ -180,8 +180,8 @@ dotnet run --project api/Hl7Bridge.Api
 - Test first for any value that can reach a label or bill: `PID.3` ids, `PID.5`
   name, `PID.7` birth date, `MSH.10` control id.
 - Each `REQ-nn` in `docs/requirements.md` maps to a test in
-  `docs/traceability.md`. Both files exist as stubs from day 2. Add a row as
-  each test is written. The full 10 requirements are completed on day 8.
+  `docs/traceability.md`. Both files are stubs. Add a row as each test is
+  written. The full list of 10 requirements is still to be completed.
 
 ## Conventions
 
