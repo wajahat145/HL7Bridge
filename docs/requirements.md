@@ -1,7 +1,7 @@
 # Requirements
 
-Stub. Started on day 2 so tests can name the requirement they cover. The full
-list of 10 is completed on day 8. This is an awareness exercise, not a
+Stub. Started early so tests can name the requirement they cover. The full
+list of 10 is still to be completed. This is an awareness exercise, not a
 certified process.
 
 | ID | Requirement | Status |

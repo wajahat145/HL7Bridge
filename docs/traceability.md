@@ -1,6 +1,6 @@
 # Traceability
 
-Stub. Add one row per test as it is written. Completed on day 8.
+Stub. Add one row per test as it is written.
 "Not run" means no run seen yet. Update the result only after running the exe.
 
 | Requirement | DUnitX test | Result |

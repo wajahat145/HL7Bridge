@@ -29,10 +29,9 @@ below describe the full design; the roadmap shows what exists.
 8. [Commands](#commands)
 9. [Database](#database)
 10. [Testing](#testing)
-11. [Demo script](#demo-script)
-12. [Roadmap](#roadmap)
-13. [Credits](#credits)
-14. [License](#license)
+11. [Roadmap](#roadmap)
+12. [Credits](#credits)
+13. [License](#license)
 
 ---
 
@@ -263,7 +262,7 @@ Not built yet. The `api/` folder is a placeholder.
 Press **Load file...** and pick
 [`samples/adt-a01.hl7`](./samples/adt-a01.hl7) or
 [`samples/rde-o11-pharmacy.hl7`](./samples/rde-o11-pharmacy.hl7), then
-**Parse**. Both samples use invented data. See the demo script below.
+**Parse**. Both samples use invented data.
 
 > HL7 v2 separates segments with a carriage return (`\r`), not a line feed.
 > `.gitattributes` marks `*.hl7` as `-text` so git never rewrites them. If an
@@ -358,53 +357,23 @@ Not built yet. SQLite through FireDAC is planned, with a small schema on purpose
 
 ---
 
-## Demo script
-
-About two minutes. All sample data is invented. Say plainly that this is a
-learning port of Efferent's C# parser, not production software.
-
-1. **Open (15 s).** Start the app. "This is a Delphi port of an open-source C#
-   HL7 v2 parser, with credit to Efferent in `NOTICE.md`. I wrote the Delphi
-   classes myself, one at a time, and tested each one."
-2. **Load and parse (30 s).** Press **Load file...** and pick
-   `samples/adt-a01.hl7`, then **Parse**. Point at the tree: segment, field,
-   component. "`PID.5` is the patient name, `PID.3` the id, `MSH.10` the
-   control id." Point at the summary panel, then at the status line: "The
-   message writes back to identical text."
-3. **Read by path (20 s).** In the path box type `PID.5.2` and press **Read**.
-   "Paths are 1-based like the HL7 spec. Delphi strings are 1-based but its
-   lists and arrays are 0-based, so the code converts in a few commented
-   places."
-4. **Second message (20 s).** Load `samples/rde-o11-pharmacy.hl7` and parse it.
-   "Same parser, a pharmacy order, `RDE^O11`."
-5. **Bad input (15 s).** Clear the box, type `PID|1||123`, press **Parse**.
-   "Not starting with `MSH` raises `EHL7Exception`. Nothing is shown and
-   nothing is stored."
-6. **Close (20 s).** Show the test run: "One fixture per class, every
-   requirement is mapped to a test in `docs/traceability.md`. The runner
-   reports leaks, and it closes clean." Then close the app and say what the
-   leak report showed.
-
-If asked what is missing: the SQLite log, the .NET API with the ACK, and the
-legacy-form refactor are next. They are not built.
-
----
-
 ## Roadmap
 
-| Day | Work | Status |
-| --- | ---- | ------ |
-| 0   | Repo, README, AGENTS, licence and credit | done |
-| 1   | Install Delphi, hello VCL form | done |
-| 2   | Port model classes, parse an ADT^A01 | done |
-| 3   | Path access, set, serialize, escapes, tests (milestone 1) | done, 186 tests green |
-| 4   | VCL form, tree view | done. FireDAC SQLite log: next |
-| 5   | Legacy-style form, then refactor | next |
-| 6   | Leak hunt and debugger tour | next. Leak reporting is on; the app and the test runner both closed without a report |
-| 7   | .NET 8 API and Delphi REST client (milestone 2) | next |
-| 8   | Quality docs and pharmacy glossary | partly: requirements and traceability stubs, one pharmacy sample |
-| 9   | README polish, screenshots, demo | demo script written; no screenshots planned |
-| 10  | Buffer, optional MLLP listener with Indy | not planned |
+Built and tested:
+
+- Parser port: encoding, exceptions, element, sub-component, component, field,
+  segment, message (186 DUnitX tests).
+- VCL form: paste or load a message, tree view, patient summary, path lookup,
+  round-trip check.
+- Leak reporting on in the app and the test runner; both closed without a
+  report.
+
+Not built yet:
+
+- SQLite log with FireDAC (parameterized SQL, one transaction).
+- .NET 8 API and the Delphi REST client that shows the ACK.
+- A deliberately legacy-style form and its refactor.
+- Fuller quality documents (requirements and traceability exist as stubs).
 
 ---
 
